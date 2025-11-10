@@ -1,0 +1,53 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+*.sqlite3
+*.db
+
+# --- Virtual environment ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- IDE / Editor files ---
+.vscode/
+.idea/
+*.swp
+
+# --- Environment variables ---
+.env
+
+# --- Data / Docs / Embeddings ---
+data/
+vectordb/
+logs/
+tmp/
+cache/
+*.pdf
+*.md
+*.txt
+
+# --- Model and HuggingFace caches ---
+/sentence_transformers/
+/huggingface/
+/transformers_cache/
+/models/
+
+# --- Node/npm (if you ever add frontends) ---
+node_modules/
+
+# --- Outputs ---
+*.out
+*.bak
+
+# --- API keys or credentials ---
+apikeys.json
+scan_client_cache.json
