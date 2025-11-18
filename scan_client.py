@@ -55,38 +55,38 @@ def summarize_wallet(address: str, limit: int = 100) -> str:
     return "\n".join(lines)
 
 
-def get_message_count_last_30d() -> str:
-    """Very simple MVP: count messages in last 30 days using /messages/latest pagination."""
-    try:
-        now = datetime.now(timezone.utc)
-        start_time = now - timedelta(days=30)
-        start_iso = start_time.isoformat()
-        end_iso = now.isoformat()
+# def get_message_count_last_1d() -> str:
+#     """Very simple MVP: count messages in last 30 days using /messages/latest pagination."""
+#     try:
+#         now = datetime.now(timezone.utc)
+#         start_time = now - timedelta(days=30)
+#         start_iso = start_time.isoformat()
+#         end_iso = now.isoformat()
 
-        url = f"{SCAN_BASE_URL}/messages/latest"
-        params = {
-            "start": start_iso,
-            "end": end_iso,
-            "limit": 100,
-        }
+#         url = f"{SCAN_BASE_URL}/messages/latest"
+#         params = {
+#             "start": start_iso,
+#             "end": end_iso,
+#             "limit": 100,
+#         }
 
-        total = 0
-        next_token = None
+#         total = 0
+#         next_token = None
 
-        while True:
-            if next_token:
-                params["nextToken"] = next_token
+#         while True:
+#             if next_token:
+#                 params["nextToken"] = next_token
 
-            r = requests.get(url, params=params, timeout=10)
-            r.raise_for_status()
-            body = r.json()
-            data = body.get("data", [])
-            total += len(data)
+#             r = requests.get(url, params=params, timeout=10)
+#             r.raise_for_status()
+#             body = r.json()
+#             data = body.get("data", [])
+#             total += len(data)
 
-            next_token = body.get("nextToken")
-            if not next_token:
-                break
+#             next_token = body.get("nextToken")
+#             if not next_token:
+#                 break
 
-        return f"In the last 30 days, there were roughly {total} LayerZero messages observed via Scan."
-    except Exception:
-        return "I could not fetch recent LayerZero volume from Scan right now."
+#         return f"In the last 30 days, there were roughly {total} LayerZero messages observed via Scan."
+#     except Exception:
+#         return "I could not fetch recent LayerZero volume from Scan right now."
