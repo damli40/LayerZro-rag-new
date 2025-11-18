@@ -2,6 +2,8 @@ import os
 
 from collections import defaultdict
 from dotenv import load_dotenv
+from scan_client import summarize_wallet, get_message_count_last_30d
+
 
 from telegram import Update
 from telegram.constants import ChatAction
@@ -40,6 +42,21 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     # Get this chat's history
     history = chat_history[chat_id]
+
+    if user_text.lower().startswith(("analyze ", "check ")) and "0x" in user_text:
+        address = user_text.split()[-1]
+        summary = summarize_wallet(address)
+        await update.message.reply_text(summary)
+        history.append({"role": "user", "content": user_text})
+        history.append({"role": "assistant", "content": summary})
+        return
+
+    if "last month" in user_text.lower() and "volume" in user_text.lower():
+        msg = get_message_count_last_30d()
+        await update.message.reply_text(msg)
+        history.append({"role": "user", "content": user_text})
+        history.append({"role": "assistant", "content": msg})
+        return
 
     try:
         answer = ask_lz(user_text, history)
